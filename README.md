@@ -1,35 +1,39 @@
-# AppLovin MAX - Google Mediation Adapter (临时 SPM 代理)
+# ⚠️ 已废弃 / Deprecated
 
-> **Disclaimer / 声明**
+> **本仓库已废弃，请勿继续使用。**
 >
-> Unofficial temporary SPM proxy. **Not affiliated with AppLovin or Google.**
-> Binaries are downloaded from official URLs at build time; this repository does not redistribute SDK binaries.
-> Repository naming is for dependency identification only. Remove this repo when official SPM is available.
+> AppLovin MAX 官方已发布 Google AdMob mediation adapter 的 Swift Package，请改用官方仓库：
 >
-> 非官方临时代理包，与 AppLovin、Google 无任何关联。二进制仅在构建时从官方 URL 拉取，本仓库不上传 SDK 文件。官方发布 SPM 后请停用并改用官方包。
+> **https://github.com/AppLovin/AppLovin-MAX-Swift-Package-Google**
 
-> **临时包**：AppLovin 官方 tag `13060000.0.0` 的 checksum 与 artifact 不一致，本包使用 master 上已修正的 checksum。官方修复 tag 后请改用 [AppLovin-MAX-Swift-Package-Google](https://github.com/AppLovin/AppLovin-MAX-Swift-Package-Google)。
+---
 
-## 原因
+This repository is **deprecated** and no longer maintained.
 
-```text
-官方 tag 13060000.0.0  manifest checksum: cab1dc4d...
-实际 zip checksum:                  ea93ebaf...  ← 本包使用此值
-```
+AppLovin has published the official Google AdMob mediation adapter for Swift Package Manager. Please migrate to:
 
-## 安装
+**https://github.com/AppLovin/AppLovin-MAX-Swift-Package-Google**
+
+## 迁移 / Migration
+
+将 `Package.swift` 中的依赖替换为官方地址，并按 adapter 版本选择对应 tag（例如 adapter `13.7.0.0` → tag `13070000.0.0`）：
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/gfawnu/AppLovin-MAX-Swift-Package-Google.git", exact: "13060000.0.0"),
+    .package(
+        url: "https://github.com/AppLovin/AppLovin-MAX-Swift-Package-Google.git",
+        exact: "13070000.0.0"
+    )
 ]
 ```
 
-Product: `AppLovinMediationGoogleAdapter`
+Product 名称不变：`AppLovinMediationGoogleAdapter`
 
-## 维护
+## 官方文档
 
-```bash
-bash scripts/update_checksums.sh
-swift package resolve
-```
+- [AppLovin MAX iOS Integration Guide](https://support.applovin.com/en/max/ios/overview/integration)
+- [Preparing mediated networks (SPM repos)](https://support.applovin.com/en/max/ios/preparing-mediated-networks)
+
+## 历史说明
+
+本仓库曾为非官方临时代理包，用于在官方 tag checksum 异常期间提供可用的 Google adapter SPM 依赖。官方仓库已修复并持续维护，请迁移至官方包。
